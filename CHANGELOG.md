@@ -8,6 +8,16 @@ to run without an entry here.
 **Server needed** marks a release that only works once the matching Roster server is deployed.
 Entries before 0.19.0 were rebuilt from the commit history.
 
+## 0.29.0 — Google Ads campaign images from the user's own files
+
+- **Server needed:** the Roster release where `add_campaign_media` and `check_campaign_media` take
+  a Google Ads campaign's images and Google's preview reads `roster:med_…`.
+
+- `campaign`: Display, Performance Max and Demand Gen images and logos come from a file or folder
+  on the user's computer, sent to Roster with `add_campaign_media` and a curl per file, or from the
+  campaign's page in Roster — never a link the user has to host. Each file's line says what it fits
+  as (landscape, square, portrait, logo); the draft names it by its `use`. Videos stay YouTube links.
+
 ## 0.28.0 — A report's link, or a campaign's, is enough; start one from here
 
 - **Server needed:** the Roster release where tools work out what a report or a campaign already

@@ -140,6 +140,13 @@ and don't invent any of it:
 
 - **What it advertises**, which **type** if the note doesn't make it plain, and the **landing
   page** (a full https:// address).
+- **Images and a logo**, for Display, Performance Max and Demand Gen (Search uses none), from the
+  user's own files — never a link they'd have to host somewhere. If the brief's `media` already
+  lists files the agency put on the campaign's page, say in one line what Roster made of each
+  (`line`) and use them. Otherwise ask, in these words: "Which images and logo should the ads use?
+  Give me the file or folder on this computer, or upload them on the campaign's page in Roster and
+  tell me when they're there." See **The ads' images** below. Videos are YouTube links: ask for
+  those, never a video file.
 - **Budget:** an amount in the account's currency (`account.currency`), and whether it's **per
   day** or **in total** for the whole run. Ask outright if they don't say — mixing these up is the
   costliest mistake there is. A total budget needs an end date.
@@ -174,8 +181,10 @@ show it to them. A city that came out as its region or province is wider than th
 
 Build the campaign from the brief, Google's rules in mind. It has no account: Roster takes the
 campaign's own from `campaignLink`. Every draft says its type, e.g. `"type": "search"`. Images are
-web addresses (https) of PNG, JPEG or GIF files the user gives you — never invent or search for
-images; Roster fetches and checks each one.
+the user's files kept in Roster, each named by its `use` (`roster:med_…`) in the list for the shape
+its `line` says it fits — `"square": ["roster:med_8c1f0a2b3d4e5f60"]` — never invented or searched
+for. An https address works too when the user offers one, but never ask for it. Roster checks each
+image's shape and size at preview.
 
 ### Search
 
@@ -318,10 +327,34 @@ They run an agency; they are not developers. In every message:
   Enabled in Google Ads, Didn't go through. Never "task" or "queue".
 - **One recommendation** rather than a menu. When an answer matches none of the options, ask.
 
+## The ads' images
+
+The user's images go to Roster, never through the conversation, and reach the Google Ads account
+only when the campaign is created.
+
+- **A path** (a file, several, or a folder): read each file's name and size (`ls -l`, or `stat`),
+  keeping only PNG, JPEG and GIF files — say which you skipped, and ask which ones before sending
+  more than about ten. Then `add_campaign_media` with `campaignLink` and the files. For each upload
+  it returns, run exactly:
+  `curl --fail -sS -X PUT -H "<each header>" --upload-file "<the file's path>" "<uploadUrl>"`.
+  Never show the user the address. Then `check_campaign_media` with `campaignLink` and the
+  `mediaIds`, and say what Roster made of each in one line (`line`: what it fits as), and why for
+  any refused.
+- **Shapes:** landscape 1.91:1 (1200×628 is best), square 1:1 (1200×1200), portrait 4:5
+  (Performance Max and Demand Gen), a square logo (1:1, 128×128 or more) and, optionally, a
+  landscape logo (4:1). Roster doesn't crop: if a shape the type needs has no file, ask for one.
+- **Videos** are YouTube videos the user names by their link; the draft takes each one's
+  11-character id from it. A video file is refused: it goes on the client's YouTube channel first.
+- **"It's in Roster"**: `check_campaign_media` with `campaignLink` and no ids lists them all.
+- **No shell to run curl** (no Bash tool here): offer only the campaign's page in Roster — its
+  **Ad images** box — and check when they say it's there.
+- Read only the files and folders the user pointed you to.
+
 ## Rules that hold throughout
 
 - **`campaignLink` on every call for the campaign but a create:** `preview_google_campaign`,
-  `preview_google_conversion_action`, `add_campaign_comment`. Its client and ad account are the
+  `preview_google_conversion_action`, `add_campaign_media`, `check_campaign_media`,
+  `add_campaign_comment`. Its client and ad account are the
   campaign's: never put an account in a draft, nor pick a client. A create takes the `previewId`
   alone.
 - **Never create in the message that shows the preview.** Their yes comes in between, every time.
