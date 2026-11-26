@@ -8,6 +8,19 @@ to run without an entry here.
 **Server needed** marks a release that only works once the matching Roster server is deployed.
 Entries before 0.19.0 were rebuilt from the commit history.
 
+## 0.30.0 — Tracking proposes the budget and target; the new checks
+
+- **Server needed:** the Roster release where `watch_campaigns` and `get_watch` carry
+  `suggestions`, take `sensitivity` and `target.source`/`target.slack`, and tracking checks big
+  changes, budget limits, impression share, landing pages and through the day.
+
+- `track`: after the campaigns are picked, Claude proposes the budget (their budgets this month,
+  last month's spend) and the target (each campaign's own in Google Ads or Meta, or the last 30
+  days) from the reply's suggestions, takes plain answers ("50k a month"), and sets only what the
+  user agrees. It knows the sensitivity (big moves only, or most moves), how far off target counts,
+  and the new checks: big changes against each campaign's own normal, limited by budget, impression
+  share, landing pages, and the checks during the day.
+
 ## 0.29.0 — Google Ads campaign images from the user's own files
 
 - **Server needed:** the Roster release where `add_campaign_media` and `check_campaign_media` take
